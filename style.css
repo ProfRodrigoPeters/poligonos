@@ -1,0 +1,256 @@
+:root {
+    --bg-color: #0f172a;
+    --sidebar-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --accent-color: #2dd4bf; /* Teal */
+    --secondary-color: #6366f1; /* Indigo */
+    --danger-color: #ef4444;
+    --success-color: #2563eb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+/* --- Layout --- */
+.container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Sidebar (Controles) --- */
+.sidebar {
+    width: 350px;
+    background-color: var(--sidebar-bg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-right: 1px solid #334155;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+}
+
+h1 {
+    background: linear-gradient(to right, #60a5fa, #2dd4bf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 0.875rem;
+}
+
+.card {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.control-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.side-count {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.poly-name-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+/* Inputs & Buttons */
+input[type=range] {
+    width: 100%;
+    height: 8px;
+    background: #475569;
+    border-radius: 5px;
+    outline: none;
+    margin-bottom: 20px;
+    cursor: pointer;
+    -webkit-appearance: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: white;
+}
+
+.btn-toggle {
+    background-color: #334155;
+    color: #cbd5e1;
+}
+
+.btn-toggle.active {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-toggle.active-teal {
+    background-color: #0d9488;
+    color: white;
+}
+
+.btn-play {
+    width: 100%;
+    background-color: var(--success-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-play.paused {
+    background-color: var(--danger-color);
+}
+
+/* Math Info */
+.math-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #334155;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.highlight-box {
+    background-color: rgba(51, 65, 85, 0.5);
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.math-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* --- Canvas Area (Direita) --- */
+.canvas-area {
+    flex: 1;
+    background-color: #000;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+}
+
+/* Grid Background */
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(#334155 1px, transparent 1px), 
+        linear-gradient(90deg, #334155 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* SVG & Animation Styles */
+svg {
+    width: 90%;
+    max-width: 650px;
+    height: auto;
+    aspect-ratio: 1/1;
+    filter: drop-shadow(0 0 15px rgba(45, 212, 191, 0.4));
+}
+
+/* Transições suaves via CSS para o DOM elements dentro do SVG */
+polygon, circle, line, text {
+    transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+text {
+    font-family: sans-serif;
+    font-weight: bold;
+    user-select: none;
+}
+
+/* Floating Label */
+.floating-label {
+    position: absolute;
+    bottom: 40px;
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+.floating-title {
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.floating-subtitle {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    body { flex-direction: column; overflow-y: auto; }
+    .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid #334155; }
+    .canvas-area { height: 50vh; }
+}

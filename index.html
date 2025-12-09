@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula de Polígonos Interativa</title>
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Painel Esquerdo -->
+        <div class="sidebar">
+            <header>
+                <h1>Geometria Interativa</h1>
+                <p class="subtitle">Explore as propriedades dos polígonos.</p>
+            </header>
+
+            <!-- Controles -->
+            <div class="card">
+                <div class="control-header">
+                    <span>Lados: <span id="sidesDisplay" class="side-count">3</span></span>
+                    <span id="polyName" class="poly-name-label">Triângulo</span>
+                </div>
+
+                <input type="range" id="sidesInput" min="3" max="20" value="3">
+
+                <div class="btn-group">
+                    <button id="btnRegular" class="btn-toggle active-teal">Regular</button>
+                    <button id="btnAngles" class="btn-toggle active">Ângulos</button>
+                </div>
+
+                <button id="btnPlay" class="btn-play">
+                    <span id="playIcon">▶</span> 
+                    <span id="playText">Iniciar Animação em Loop</span>
+                </button>
+            </div>
+
+            <!-- Matemática -->
+            <div class="card" style="flex-grow: 1;">
+                <h3 style="color: #a5b4fc; margin-bottom: 15px;">Propriedades Matemáticas</h3>
+                
+                <div class="math-row">
+                    <span style="color: #94a3b8;">Fórmula da Soma:</span>
+                    <span>(n - 2) × 180°</span>
+                </div>
+                <div class="math-row">
+                    <span style="color: #94a3b8;">Cálculo:</span>
+                    <span id="calcDisplay">(3 - 2) × 180°</span>
+                </div>
+
+                <div class="highlight-box">
+                    <span style="color: #6ee7b7;">Soma dos Ângulos:</span>
+                    <span id="angleSumDisplay" class="math-value">180°</span>
+                </div>
+
+                <div id="singleAngleBox" class="highlight-box">
+                    <span style="color: #93c5fd;">Ângulo Interno:</span>
+                    <div style="text-align: right;">
+                        <span id="singleAngleDisplay" class="math-value">60.0°</span>
+                        <div id="singleAngleCalc" style="font-size: 0.75rem; color: #94a3b8;">180 ÷ 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Direito (Canvas) -->
+        <div class="canvas-area">
+            <div class="grid-bg"></div>
+            
+            <svg id="polySvg" viewBox="0 0 400 400">
+                <!-- Elementos serão gerados/atualizados via JS -->
+                <!-- Grupo de linhas guia -->
+                <g id="guideLinesGroup"></g>
+                <!-- O Polígono -->
+                <polygon id="mainPolygon" points="" fill="rgba(45, 212, 191, 0.1)" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round"></polygon>
+                <!-- Grupo de vértices e textos -->
+                <g id="verticesGroup"></g>
+                <!-- Centro -->
+                <circle id="centerPoint" cx="200" cy="200" r="3" fill="#6366f1" opacity="0.8"></circle>
+            </svg>
+
+            <div class="floating-label">
+                <div id="floatTitle" class="floating-title">Triângulo</div>
+                <div id="floatSubtitle" class="floating-subtitle">3 Lados • 3 Vértices • 3 Ângulos</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link para o arquivo JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>
